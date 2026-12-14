@@ -9,7 +9,7 @@ rust-version = "1.92"
 description  = "Standalone differential & chaos Kafka interoperability harness using librdkafka as a C reference oracle across Apache Kafka 3.9/4.0/4.1, Redpanda, and Confluent."
 
 [dependencies]
-barnabas-client = { git = "https://github.com/slipstreamhq/barnabas", branch = "main" }
+barnabas-client = "0.3.0"
 bytes           = "1"
 glommio         = { git = "https://github.com/glommio/glommio", branch = "main", features = ["bytes"] }
 glommio-kafka   = { git = "https://github.com/glommio/glommio-kafka", branch = "main", features = ["tls", "oauth-oidc", "aws-msk-iam", "gssapi", "schema-registry"] }
