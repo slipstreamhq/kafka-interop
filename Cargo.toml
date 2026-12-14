@@ -1,0 +1,17 @@
+[package]
+name         = "kafka-interop"
+version      = "0.1.0"
+edition      = "2024"
+publish      = false
+license      = "Apache-2.0 OR MIT"
+repository   = "https://github.com/slipstreamhq/kafka-interop"
+rust-version = "1.92"
+description  = "Standalone differential & chaos Kafka interoperability harness using librdkafka as a C reference oracle across Apache Kafka 3.9/4.0/4.1, Redpanda, and Confluent."
+
+[dependencies]
+barnabas-client = { git = "https://github.com/slipstreamhq/barnabas", branch = "main" }
+bytes           = "1"
+glommio         = { git = "https://github.com/glommio/glommio", branch = "main", features = ["bytes"] }
+glommio-kafka   = { git = "https://github.com/glommio/glommio-kafka", branch = "main", features = ["tls", "oauth-oidc", "aws-msk-iam", "gssapi", "schema-registry"] }
+kafka-protocol  = "0.17"
+rdkafka         = { version = "0.37", default-features = false, features = ["cmake-build", "ssl", "libz", "zstd"] }
